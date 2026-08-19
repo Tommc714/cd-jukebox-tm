@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stroke Assist</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+    .line {
+      width: 3px;
+      height: 100%;
+      margin: 0 auto;
+      background: #fff;
+      opacity: var(--assist-opacity, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="line" aria-hidden="true"></div>
+  <script>
+    function setOpacity(pct) {
+      const o = Math.max(0, Math.min(100, Number(pct) || 0)) / 100;
+      document.documentElement.style.setProperty('--assist-opacity', String(o));
+    }
+
+    window.switcher?.onStrokeAssistOpacity?.(setOpacity);
+    window.switcher?.getStrokeAssistOpacity?.().then(setOpacity);
+  </script>
+</body>
+</html>

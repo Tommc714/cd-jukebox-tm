@@ -1,0 +1,68 @@
+{
+  "name": "cd-jukebox-tm",
+  "version": "2.1.2",
+  "description": "Touchscreen CD jukebox with Touchmaster arcade swap",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "dev:kiosk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/launch-kiosk.ps1 -Mode dev",
+    "build": "vite build",
+    "start": "electron .",
+    "kiosk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/launch-kiosk.ps1 -Mode start",
+    "preview": "npm run build && electron .",
+    "dist": "npm run build && node scripts/dist-editions.mjs"
+  },
+  "author": "",
+  "license": "MIT",
+  "build": {
+    "appId": "com.cdjukebox.touchmaster",
+    "productName": "CD Jukebox TM",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "scripts/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "CD Jukebox TM",
+      "uninstallDisplayName": "CD Jukebox TM",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "music-metadata": "^11.14.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.4",
+    "concurrently": "^10.0.4",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.0.12",
+    "vite": "^8.1.5",
+    "wait-on": "^9.1.0"
+  }
+}

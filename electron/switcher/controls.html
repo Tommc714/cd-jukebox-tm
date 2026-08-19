@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arcade Controls</title>
+  <style>
+    html, body, .bar {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+      font-family: Rubik, Segoe UI, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 6px 14px 8px;
+      box-sizing: border-box;
+    }
+    .actions,
+    .cluster,
+    .arrow,
+    .bubble,
+    .shot {
+      pointer-events: auto;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .cluster {
+      display: grid;
+      grid-template-columns: 78px 65px 78px;
+      grid-template-rows: 68px 72px;
+      column-gap: 6px;
+      row-gap: 0;
+      align-items: center;
+      justify-items: center;
+      transform: translateY(16px);
+    }
+    .arrow.left { grid-column: 1; grid-row: 1 / 3; }
+    .arrow.right { grid-column: 3; grid-row: 1 / 3; }
+    .shot.flyover { grid-column: 2; grid-row: 1; }
+    .shot.backspin { grid-column: 2; grid-row: 2; }
+    .arrow,
+    .bubble,
+    .shot {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .arrow {
+      width: 78px;
+      height: 50px;
+      opacity: 0.82;
+    }
+    .arrow svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.28));
+    }
+    .arrow.left svg { transform: scaleX(-1); }
+    .bubble {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      height: 50px;
+      padding: 0 14px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background:
+        linear-gradient(180deg,
+          rgba(255, 255, 255, 0.78) 0%,
+          rgba(236, 236, 236, 0.52) 46%,
+          rgba(186, 186, 186, 0.42) 100%);
+      box-shadow:
+        0 10px 16px rgba(0, 0, 0, 0.22),
+        inset 0 3px 0 rgba(255, 255, 255, 0.82),
+        inset 0 -7px 10px rgba(70, 70, 70, 0.14);
+      color: rgba(52, 52, 52, 0.58);
+      font: 700 12px/1 Rubik, Segoe UI, sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .shot {
+      position: relative;
+      width: 65px;
+      height: 65px;
+    }
+    .shot svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.32));
+    }
+    .shot .caption {
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      transform: translateX(-50%);
+      padding: 1px 6px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.38);
+      color: rgba(255, 255, 255, 0.82);
+      font: 700 8px/1.2 Rubik, Segoe UI, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .arrow:active,
+    .arrow.held,
+    .bubble:active,
+    .bubble.held,
+    .shot:active,
+    .shot.held {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="actions">
+      <button type="button" class="bubble" data-key="select" aria-label="Select">Select</button>
+      <button type="button" class="bubble" data-key="coin" aria-label="Insert 25 cents">25¢</button>
+    </div>
+    <div class="cluster">
+      <button type="button" class="arrow left" data-key="left" data-hold="1" aria-label="Turn left">
+        <svg viewBox="0 0 92 56" aria-hidden="true">
+          <defs>
+            <linearGradient id="arrowFaceL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+              <stop offset="45%" stop-color="#ececec" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#bdbdbd" stop-opacity="0.72"/>
+            </linearGradient>
+          </defs>
+          <path fill="rgba(0,0,0,0.16)" d="M6 14h34V6c0-4 5-6 8-3l40 22c3 2 3 6 0 8L48 55c-3 3-8 1-8-3v-8H6c-4 0-6-3-6-7V21c0-4 2-7 6-7z" transform="translate(2 3)"/>
+          <path fill="url(#arrowFaceL)" d="M4 12h34V4c0-4 5-6 8-3l42 22c3 2 3 6 0 8L46 53c-3 3-8 1-8-3v-8H4c-4 0-6-3-6-7V19c0-4 2-7 6-7z"/>
+          <path fill="rgba(255,255,255,0.42)" d="M10 16h32c2 0 3 1 3 3v5H8c1-5 3-8 8-8z"/>
+        </svg>
+      </button>
+      <button type="button" class="shot flyover" data-key="shift,up" data-hold="1" aria-label="Flyover">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <defs>
+            <radialGradient id="ballFly" cx="34%" cy="30%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+              <stop offset="48%" stop-color="#ececec" stop-opacity="0.62"/>
+              <stop offset="100%" stop-color="#8f8f8f" stop-opacity="0.5"/>
+            </radialGradient>
+            <clipPath id="clipFly"><circle cx="40" cy="40" r="30"/></clipPath>
+          </defs>
+          <circle cx="41.5" cy="42.5" r="30" fill="rgba(0,0,0,0.18)"/>
+          <circle cx="40" cy="40" r="30" fill="url(#ballFly)" stroke="rgba(0,0,0,0.28)" stroke-width="1.2"/>
+          <g clip-path="url(#clipFly)" fill="rgba(70,70,70,0.16)">
+            <circle cx="28" cy="24" r="3.1"/><circle cx="40" cy="22" r="3.1"/><circle cx="52" cy="26" r="3.1"/>
+            <circle cx="22" cy="36" r="3.1"/><circle cx="34" cy="34" r="3.1"/><circle cx="46" cy="33" r="3.1"/><circle cx="58" cy="38" r="3.1"/>
+            <circle cx="26" cy="48" r="3.1"/><circle cx="38" cy="46" r="3.1"/><circle cx="50" cy="47" r="3.1"/>
+            <circle cx="32" cy="58" r="3.1"/><circle cx="45" cy="57" r="3.1"/>
+          </g>
+          <path d="M18 58 C22 28, 48 12, 66 24" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/>
+          <path d="M18 58 C22 28, 48 12, 66 24" fill="none" stroke="#2aa3c7" stroke-opacity="0.88" stroke-width="7.2" stroke-linecap="round"/>
+          <path fill="#111" d="M58 16 l16 14 -18 2 z"/>
+          <path fill="#2aa3c7" fill-opacity="0.92" d="M60 18.5 l12 10.5 -13.5 1.4 z"/>
+        </svg>
+        <span class="caption">Flyover</span>
+      </button>
+      <button type="button" class="shot backspin" data-key="alt,down" data-hold="1" aria-label="Backspin">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <defs>
+            <radialGradient id="ballSpin" cx="34%" cy="30%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+              <stop offset="48%" stop-color="#f2f2f2" stop-opacity="0.64"/>
+              <stop offset="100%" stop-color="#8a8a8a" stop-opacity="0.52"/>
+            </radialGradient>
+            <clipPath id="clipSpin"><circle cx="40" cy="40" r="30"/></clipPath>
+          </defs>
+          <circle cx="41.5" cy="42.5" r="30" fill="rgba(0,0,0,0.18)"/>
+          <circle cx="40" cy="40" r="30" fill="url(#ballSpin)" stroke="rgba(0,0,0,0.28)" stroke-width="1.2"/>
+          <g clip-path="url(#clipSpin)" fill="rgba(70,70,70,0.16)">
+            <circle cx="28" cy="24" r="3.1"/><circle cx="40" cy="22" r="3.1"/><circle cx="52" cy="26" r="3.1"/>
+            <circle cx="22" cy="36" r="3.1"/><circle cx="34" cy="34" r="3.1"/><circle cx="46" cy="33" r="3.1"/><circle cx="58" cy="38" r="3.1"/>
+            <circle cx="26" cy="48" r="3.1"/><circle cx="38" cy="46" r="3.1"/><circle cx="50" cy="47" r="3.1"/>
+            <circle cx="32" cy="58" r="3.1"/><circle cx="45" cy="57" r="3.1"/>
+          </g>
+          <path d="M20 20 C36 10, 64 28, 60 58" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/>
+          <path d="M20 20 C36 10, 64 28, 60 58" fill="none" stroke="#e31b3c" stroke-opacity="0.9" stroke-width="7.2" stroke-linecap="round"/>
+          <path fill="#111" d="M48 58 l20 2 -8 16 z"/>
+          <path fill="#e31b3c" fill-opacity="0.94" d="M51 59.5 l14.5 1.4 -6 12 z"/>
+        </svg>
+        <span class="caption">Backspin</span>
+      </button>
+      <button type="button" class="arrow right" data-key="right" data-hold="1" aria-label="Turn right">
+        <svg viewBox="0 0 92 56" aria-hidden="true">
+          <defs>
+            <linearGradient id="arrowFaceR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+              <stop offset="45%" stop-color="#ececec" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#bdbdbd" stop-opacity="0.72"/>
+            </linearGradient>
+          </defs>
+          <path fill="rgba(0,0,0,0.16)" d="M6 14h34V6c0-4 5-6 8-3l40 22c3 2 3 6 0 8L48 55c-3 3-8 1-8-3v-8H6c-4 0-6-3-6-7V21c0-4 2-7 6-7z" transform="translate(2 3)"/>
+          <path fill="url(#arrowFaceR)" d="M4 12h34V4c0-4 5-6 8-3l42 22c3 2 3 6 0 8L46 53c-3 3-8 1-8-3v-8H4c-4 0-6-3-6-7V19c0-4 2-7 6-7z"/>
+          <path fill="rgba(255,255,255,0.42)" d="M10 16h32c2 0 3 1 3 3v5H8c1-5 3-8 8-8z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <script>
+    const held = new Map();
+
+    function send(key, phase) {
+      window.switcher?.sendKey?.(key, phase);
+    }
+
+    function keysOf(button) {
+      return String(button.dataset.key || '')
+        .split(',')
+        .map((key) => key.trim())
+        .filter(Boolean);
+    }
+
+    function sendAll(keys, phase) {
+      for (const key of keys) send(key, phase);
+    }
+
+    function release(pointerId) {
+      const state = held.get(pointerId);
+      if (!state) return;
+      held.delete(pointerId);
+      state.button.classList.remove('held');
+      sendAll(state.keys, 'up');
+    }
+
+    document.addEventListener('pointerdown', (event) => {
+      const button = event.target.closest('button[data-key]');
+      if (!button) return;
+      event.preventDefault();
+      const keys = keysOf(button);
+      const hold = button.dataset.hold === '1';
+      try { button.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+      if (hold) {
+        held.set(event.pointerId, { button, keys });
+        button.classList.add('held');
+        sendAll(keys, 'down');
+      } else {
+        sendAll(keys, 'tap');
+      }
+    }, { passive: false });
+
+    document.addEventListener('pointerup', (event) => release(event.pointerId));
+    document.addEventListener('pointercancel', (event) => release(event.pointerId));
+  </script>
+</body>
+</html>

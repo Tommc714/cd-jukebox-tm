@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stroke Opacity</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: Rubik, Segoe UI, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .bar {
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+    .track {
+      position: relative;
+      width: 14px;
+      height: 100%;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .fill {
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: 1px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.38);
+    }
+    .thumb {
+      position: absolute;
+      left: -4px;
+      width: 20px;
+      height: 22px;
+      margin-top: -11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="bar" id="bar">
+    <div class="track" id="track">
+      <div class="fill" id="fill"></div>
+      <div class="thumb" id="thumb"></div>
+    </div>
+  </div>
+  <script>
+    const bar = document.getElementById('bar');
+    const fill = document.getElementById('fill');
+    const thumb = document.getElementById('thumb');
+    let value = 28;
+    let dragging = false;
+
+    function render() {
+      const pct = Math.max(0, Math.min(100, value));
+      fill.style.height = `calc(${pct}% - 2px)`;
+      thumb.style.top = `${100 - pct}%`;
+    }
+
+    function yToValue(clientY) {
+      const rect = bar.getBoundingClientRect();
+      const t = (clientY - rect.top) / Math.max(1, rect.height);
+      return Math.round(Math.max(0, Math.min(1, 1 - t)) * 100);
+    }
+
+    function apply(next, publish) {
+      value = Math.max(0, Math.min(100, Math.round(next)));
+      render();
+      if (publish) window.switcher?.setStrokeAssistOpacity?.(value);
+    }
+
+    function onPointer(event) {
+      if (!dragging && event.type !== 'pointerdown') return;
+      apply(yToValue(event.clientY), true);
+    }
+
+    bar.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      dragging = true;
+      bar.setPointerCapture(event.pointerId);
+      onPointer(event);
+    });
+    bar.addEventListener('pointermove', onPointer);
+    bar.addEventListener('pointerup', () => { dragging = false; });
+    bar.addEventListener('pointercancel', () => { dragging = false; });
+
+    window.switcher?.onStrokeAssistOpacity?.((pct) => apply(pct, false));
+    window.switcher?.getStrokeAssistOpacity?.().then((pct) => apply(pct, false));
+    render();
+  </script>
+</body>
+</html>

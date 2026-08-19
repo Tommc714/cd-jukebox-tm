@@ -1,0 +1,10 @@
+{
+  "plugin": {
+    "name": "juke_touchtrack",
+    "description": "CD Jukebox swipe-only virtual trackball",
+    "version": "1.0.0",
+    "author": "cd-jukebox",
+    "type": "plugin",
+    "start": "false"
+  }
+}

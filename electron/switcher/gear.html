@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arcade Tools</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: Rubik, Segoe UI, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      height: 100%;
+    }
+    .icon {
+      all: unset;
+      box-sizing: border-box;
+      display: block;
+      width: 48px;
+      height: 48px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.28));
+    }
+    .icon:active {
+      transform: scale(0.96);
+    }
+    .icon.on .face {
+      stroke: rgba(255, 255, 255, 0.72);
+    }
+    .icon.on .mark {
+      fill: rgba(32, 32, 32, 0.78);
+    }
+    .icon.on .rings {
+      stroke: rgba(32, 32, 32, 0.78);
+    }
+  </style>
+</head>
+<body>
+  <div class="tools">
+    <button type="button" class="icon" data-key="tab" aria-label="MAME setup">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="gearFace" cx="34%" cy="30%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+            <stop offset="48%" stop-color="#ececec" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#8f8f8f" stop-opacity="0.5"/>
+          </radialGradient>
+        </defs>
+        <circle cx="33.2" cy="34.2" r="26" fill="rgba(0,0,0,0.18)"/>
+        <circle class="face" cx="32" cy="32" r="26" fill="url(#gearFace)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"/>
+        <path fill="rgba(255,255,255,0.38)" d="M18 18a18 18 0 0118-6c-8 1-14 6-16 14-1-3-1-6-2-8z"/>
+        <path class="mark" fill="rgba(52,52,52,0.56)" fill-rule="evenodd" d="M32 20.2c.7 0 1.3.06 2 .16l.4-3.1 4 .5-.5 3.1c1.2.5 2.3 1.2 3.2 2.1l2.6-1.8 2.8 2.8-1.8 2.6c.9.9 1.6 2 2.1 3.2l3.1-.5.5 4-3.1.4c.1.7.16 1.3.16 2s-.06 1.3-.16 2l3.1.4-.5 4-3.1-.5c-.5 1.2-1.2 2.3-2.1 3.2l1.8 2.6-2.8 2.8-2.6-1.8c-.9.9-2 1.6-3.2 2.1l.5 3.1-4 .5-.4-3.1c-.7.1-1.3.16-2 .16s-1.3-.06-2-.16l-.4 3.1-4-.5.5-3.1c-1.2-.5-2.3-1.2-3.2-2.1l-2.6 1.8-2.8-2.8 1.8-2.6c-.9-.9-1.6-2-2.1-3.2l-3.1.5-.5-4 3.1-.4C20.06 33.3 20 32.7 20 32s.06-1.3.16-2l-3.1-.4.5-4 3.1.5c.5-1.2 1.2-2.3 2.1-3.2l-1.8-2.6 2.8-2.8 2.6 1.8c.9-.9 2-1.6 3.2-2.1l-.5-3.1 4-.5.4 3.1c.7-.1 1.3-.16 2-.16zm0 6.3a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"/>
+      </svg>
+    </button>
+    <button type="button" class="icon help" id="help" aria-label="Shot shape guide" aria-pressed="false">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="helpFace" cx="34%" cy="30%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+            <stop offset="48%" stop-color="#ececec" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#8f8f8f" stop-opacity="0.5"/>
+          </radialGradient>
+        </defs>
+        <circle cx="33.2" cy="34.2" r="26" fill="rgba(0,0,0,0.18)"/>
+        <circle class="face" cx="32" cy="32" r="26" fill="url(#helpFace)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"/>
+        <path fill="rgba(255,255,255,0.38)" d="M18 18a18 18 0 0118-6c-8 1-14 6-16 14-1-3-1-6-2-8z"/>
+        <text class="mark" x="32" y="42" text-anchor="middle" fill="rgba(52,52,52,0.58)" font-family="Rubik, Segoe UI, sans-serif" font-size="28" font-weight="700">?</text>
+      </svg>
+    </button>
+    <button type="button" class="icon target" id="target" aria-label="Stroke assistor" aria-pressed="false">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="targetFace" cx="34%" cy="30%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+            <stop offset="48%" stop-color="#ececec" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#8f8f8f" stop-opacity="0.5"/>
+          </radialGradient>
+        </defs>
+        <circle cx="33.2" cy="34.2" r="26" fill="rgba(0,0,0,0.18)"/>
+        <circle class="face" cx="32" cy="32" r="26" fill="url(#targetFace)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"/>
+        <path fill="rgba(255,255,255,0.38)" d="M18 18a18 18 0 0118-6c-8 1-14 6-16 14-1-3-1-6-2-8z"/>
+        <g class="rings" fill="none" stroke="rgba(52,52,52,0.58)" stroke-width="2.4">
+          <circle cx="32" cy="32" r="11.5"/>
+          <circle cx="32" cy="32" r="6.4"/>
+        </g>
+        <circle class="mark" cx="32" cy="32" r="2.1" fill="rgba(52,52,52,0.58)"/>
+      </svg>
+    </button>
+    <button type="button" class="icon" data-key="pause" aria-label="Pause">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="pauseFace" cx="34%" cy="30%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+            <stop offset="48%" stop-color="#ececec" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#8f8f8f" stop-opacity="0.5"/>
+          </radialGradient>
+        </defs>
+        <circle cx="33.2" cy="34.2" r="26" fill="rgba(0,0,0,0.18)"/>
+        <circle class="face" cx="32" cy="32" r="26" fill="url(#pauseFace)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"/>
+        <path fill="rgba(255,255,255,0.38)" d="M18 18a18 18 0 0118-6c-8 1-14 6-16 14-1-3-1-6-2-8z"/>
+        <text class="mark" x="32" y="42" text-anchor="middle" fill="rgba(52,52,52,0.58)" font-family="Rubik, Segoe UI, sans-serif" font-size="26" font-weight="700">P</text>
+      </svg>
+    </button>
+  </div>
+  <script>
+    const help = document.getElementById('help');
+    const target = document.getElementById('target');
+
+    function setHelpState(on) {
+      help.classList.toggle('on', Boolean(on));
+      help.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    function setTargetState(on) {
+      target.classList.toggle('on', Boolean(on));
+      target.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    document.addEventListener('pointerdown', async (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      event.preventDefault();
+      if (button.id === 'help') {
+        const on = await window.switcher?.toggleSwingGuide?.();
+        setHelpState(on);
+        return;
+      }
+      if (button.id === 'target') {
+        const on = await window.switcher?.toggleStrokeAssist?.();
+        setTargetState(on);
+        return;
+      }
+      if (button.dataset.key) {
+        window.switcher?.sendKey?.(button.dataset.key, 'tap');
+      }
+    }, { passive: false });
+
+    window.switcher?.onSwingGuide?.(setHelpState);
+    window.switcher?.getSwingGuide?.().then(setHelpState);
+    window.switcher?.onStrokeAssist?.(setTargetState);
+    window.switcher?.getStrokeAssist?.().then(setTargetState);
+  </script>
+</body>
+</html>

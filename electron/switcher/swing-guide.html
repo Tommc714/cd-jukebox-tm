@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shot Guide</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+      font-family: Rubik, Segoe UI, sans-serif;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1028 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g id="root"></g>
+  </svg>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    const root = document.getElementById('root');
+    const W = 98;
+    const GAP = 5;
+    const H = 88;
+    const PAD = 6;
+
+    const shots = [
+      { letter: 'A', num: '1', path: 'u', side: -1 },
+      { letter: 'A', num: '2', path: 'curve', side: 1 },
+      { letter: 'A', num: '3', path: 'diag', side: 1 },
+      { letter: 'B', num: '1', path: 'jay', side: -1 },
+      { letter: 'B', num: '2', path: 'up', side: 0 },
+      { letter: 'B', num: '3', path: 'jay', side: 1 },
+      { letter: 'C', num: '1', path: 'diag', side: -1 },
+      { letter: 'C', num: '2', path: 'curve', side: -1 },
+      { letter: 'C', num: '3', path: 'u', side: 1 },
+    ];
+
+    const letterAngle = { A: 225, B: 180, C: 135 };
+    const numAngle = { 1: 315, 2: 0, 3: 45 };
+
+    function el(name, attrs, parent = root) {
+      const node = document.createElementNS(NS, name);
+      for (const [key, value] of Object.entries(attrs)) {
+        if (value != null) node.setAttribute(key, value);
+      }
+      parent.appendChild(node);
+      return node;
+    }
+
+    function chevron(parent, cx, cy, angle, scale, fill = '#fff') {
+      const g = el('g', {
+        transform: `translate(${cx} ${cy}) rotate(${angle}) scale(${scale})`,
+      }, parent);
+      el('path', {
+        d: 'M0 -6.2 L5.2 4.6 L0 1.6 L-5.2 4.6 Z',
+        fill,
+      }, g);
+    }
+
+    function arrowHead(parent, pathNode, fill = '#111') {
+      const len = pathNode.getTotalLength();
+      const end = pathNode.getPointAtLength(len);
+      const prev = pathNode.getPointAtLength(Math.max(0, len - 7));
+      const angle = Math.atan2(end.y - prev.y, end.x - prev.x) * (180 / Math.PI) + 90;
+      chevron(parent, end.x, end.y, angle, 0.95, fill);
+    }
+
+    function pathD(kind, side) {
+      if (kind === 'up') return 'M49 54 L49 12';
+      if (kind === 'diag') return side > 0 ? 'M22 52 L72 12' : 'M76 52 L26 12';
+      if (kind === 'curve') {
+        return side > 0
+          ? 'M49 54 L49 26 Q49 16 68 12'
+          : 'M49 54 L49 26 Q49 16 30 12';
+      }
+      if (kind === 'u') {
+        return side < 0
+          ? 'M52 52 C24 52 16 40 16 30 C16 14 32 11 48 14'
+          : 'M46 52 C74 52 82 40 82 30 C82 14 66 11 50 14';
+      }
+      return side > 0
+        ? 'M49 54 Q64 46 64 38 L64 12'
+        : 'M49 54 Q34 46 34 38 L34 12';
+    }
+
+    function drawShot(x, shot) {
+      const g = el('g', { transform: `translate(${x} ${PAD})` });
+      el('rect', {
+        x: 0, y: 0, width: W, height: H, rx: 7,
+        fill: '#f2d028',
+        stroke: 'rgba(0,0,0,0.18)',
+        'stroke-width': 0.8,
+      }, g);
+
+      const d = pathD(shot.path, shot.side);
+      const p = el('path', {
+        d,
+        fill: 'none',
+        stroke: '#111',
+        'stroke-width': 4.2,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+      }, g);
+      arrowHead(g, p);
+
+      const boxY = 60;
+      const boxH = 24;
+      const half = W / 2;
+      el('rect', { x: 4, y: boxY, width: half - 6, height: boxH, rx: 3, fill: '#2f9a3a' }, g);
+      el('rect', { x: half + 2, y: boxY, width: half - 6, height: boxH, rx: 3, fill: '#2a6fd4' }, g);
+
+      el('text', {
+        x: 18, y: boxY + 16.5,
+        fill: '#fff',
+        'font-size': 11,
+        'font-weight': 700,
+        'text-anchor': 'middle',
+      }, g).textContent = shot.letter;
+      chevron(g, 34, boxY + 12, letterAngle[shot.letter], 0.72);
+
+      el('text', {
+        x: half + 16, y: boxY + 16.5,
+        fill: '#fff',
+        'font-size': 11,
+        'font-weight': 700,
+        'text-anchor': 'middle',
+      }, g).textContent = shot.num;
+      chevron(g, half + 32, boxY + 12, numAngle[shot.num], 0.72);
+    }
+
+    function drawLegend(x) {
+      const g = el('g', { transform: `translate(${x} ${PAD})` });
+      el('rect', {
+        x: 0, y: 0, width: W, height: H, rx: 7,
+        fill: '#f2d028',
+        stroke: 'rgba(0,0,0,0.18)',
+        'stroke-width': 0.8,
+      }, g);
+      el('circle', {
+        cx: 49, cy: 34, r: 16,
+        fill: 'none',
+        stroke: '#111',
+        'stroke-width': 1.6,
+      }, g);
+      el('line', { x1: 49, y1: 18, x2: 49, y2: 50, stroke: '#111', 'stroke-width': 1.1 }, g);
+      el('line', { x1: 33, y1: 34, x2: 65, y2: 34, stroke: '#111', 'stroke-width': 1.1 }, g);
+
+      const blues = [
+        { n: '1', x: 22, y: 10, a: 315 },
+        { n: '2', x: 49, y: 6, a: 0 },
+        { n: '3', x: 76, y: 10, a: 45 },
+      ];
+      for (const item of blues) {
+        chevron(g, item.x, item.y, item.a, 0.55, '#2a6fd4');
+        el('text', {
+          x: item.x, y: item.y + 11,
+          fill: '#1a4ea8',
+          'font-size': 7,
+          'font-weight': 700,
+          'text-anchor': 'middle',
+        }, g).textContent = item.n;
+      }
+
+      const greens = [
+        { n: 'A', x: 22, y: 62, a: 225 },
+        { n: 'B', x: 49, y: 68, a: 180 },
+        { n: 'C', x: 76, y: 62, a: 135 },
+      ];
+      for (const item of greens) {
+        chevron(g, item.x, item.y, item.a, 0.55, '#2f9a3a');
+        el('text', {
+          x: item.x, y: item.y - 7,
+          fill: '#1d6b28',
+          'font-size': 7,
+          'font-weight': 700,
+          'text-anchor': 'middle',
+        }, g).textContent = item.n;
+      }
+
+      chevron(g, 18, 34, 270, 0.5, '#c62828');
+      chevron(g, 80, 34, 90, 0.5, '#c62828');
+      el('text', {
+        x: 49, y: 80,
+        fill: '#333',
+        'font-size': 7,
+        'font-weight': 700,
+        'text-anchor': 'middle',
+      }, g).textContent = 'Club';
+    }
+
+    shots.forEach((shot, i) => drawShot(PAD + i * (W + GAP), shot));
+    drawLegend(PAD + 9 * (W + GAP));
+  </script>
+</body>
+</html>
